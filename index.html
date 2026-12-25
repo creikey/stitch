@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Stitch</title>
+<link rel="canonical" href="https://creikey.com/stitch/">
+<link rel="icon" type="image/png" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<meta property="og:type" content="website"><meta property="og:title" content="Stitch"><meta property="og:url" content="https://creikey.com/stitch/">
+<meta property="og:image" content="https://creikey.com/stitch/preview.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Three stone posts on a black island under a violet sky. A giant eye looks down. Between the first two posts is a calm beach at dusk, between the next two a spiral of eyes.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Stitch"><meta name="twitter:image" content="https://creikey.com/stitch/preview.png">
+<meta name="theme-color" content="#1a0d33">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<style>
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#1a0d33;overscroll-behavior:none;touch-action:none}
+canvas{position:fixed;left:0;top:0;image-rendering:pixelated;touch-action:none;outline:0}
+#ret{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px;background:#fff;box-shadow:0 0 0 2px #0006;transform:rotate(45deg);transition:transform .12s,background .12s;pointer-events:none}
+#ret.on{transform:rotate(225deg) scale(2.4);background:#ffd23e}
+#go{position:fixed;inset:0;display:grid;place-items:center;border:0;padding:0;background:#1a0d3340;cursor:pointer}
+#go svg{width:112px;height:112px;animation:p 1.6s ease-in-out infinite}
+#go[hidden]{display:none}
+@keyframes p{50%{transform:scale(1.1)}}
+#stick,#act{position:fixed;display:none;border-radius:50%;border:3px solid #fffc;background:#1a0d3355;touch-action:none}
+#stick{left:26px;bottom:34px;width:124px;height:124px}
+#stick i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:#fffd}
+#act{right:30px;bottom:52px;width:84px;height:84px}
+#act i{position:absolute;inset:26px;background:#fffd;transform:rotate(45deg)}
+#act.on{background:#ffd23ecc}
+.touch #stick,.touch #act{display:block}
+@media(prefers-reduced-motion:reduce){#go svg{animation:none}}
+</style></head><body>
+<canvas id="c" tabindex="0" aria-label="Game view"></canvas>
+<div id="ret"></div>
+<div id="stick" aria-label="Move"><i></i></div>
+<div id="act" role="button" aria-label="Interact"><i></i></div>
+<button id="go" aria-label="Play"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#1a0d33" d="M3 1h3v1h2v1h2v1h2v1h1v1h1v4h-1v1h-1v1h-2v1H8v1H6v1H3z"/><path fill="#ffd23e" d="M4 2h2v1h2v1h2v1h2v1h1v3h-1v1h-2v1H8v1H6v1H4z"/><path fill="#ff4f7b" d="M4 11h2v-1h2V9h2V8h3v1h-1v1h-2v1H8v1H6v1H4z"/></svg></button>
+<script src="js/engine.js"></script>
+<script src="js/textures.js"></script>
+<script src="js/signs.js"></script>
+<script src="js/worlds.js"></script>
+<script src="js/island.js"></script>
+<script src="js/maze.js"></script>
+<script src="js/alien.js"></script>
+<script src="js/beach.js"></script>
+<script src="js/posts.js"></script>
+<script src="js/mount.js"></script>
+<script src="js/things.js"></script>
+<script src="js/font.js"></script>
+<script src="js/journal.js"></script>
+<script src="js/tale.js"></script>
+<script src="js/omega.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+</body></html>

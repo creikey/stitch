@@ -14,10 +14,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1a0d33;overscroll-beh
 canvas{position:fixed;left:0;top:0;image-rendering:pixelated;touch-action:none;outline:0}
 #ret{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px;background:#fff;box-shadow:0 0 0 2px #0006;transform:rotate(45deg);transition:transform .12s,background .12s;pointer-events:none}
 #ret.on{transform:rotate(225deg) scale(2.4);background:#ffd23e}
-#go{position:fixed;inset:0;display:grid;place-items:center;border:0;padding:0;background:#1a0d3340;cursor:pointer}
-#go svg{width:112px;height:112px;animation:p 1.6s ease-in-out infinite}
+#go{position:fixed;inset:0;border:0;padding:0;background:none;cursor:pointer;outline:0}
 #go[hidden]{display:none}
-@keyframes p{50%{transform:scale(1.1)}}
 #stick,#act{position:fixed;display:none;border-radius:50%;border:3px solid #fffc;background:#1a0d3355;touch-action:none}
 #stick{left:26px;bottom:34px;width:124px;height:124px}
 #stick i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:#fffd}
@@ -25,13 +23,12 @@ canvas{position:fixed;left:0;top:0;image-rendering:pixelated;touch-action:none;o
 #act i{position:absolute;inset:26px;background:#fffd;transform:rotate(45deg)}
 #act.on{background:#ffd23ecc}
 .touch #stick,.touch #act{display:block}
-@media(prefers-reduced-motion:reduce){#go svg{animation:none}}
 </style></head><body>
 <canvas id="c" tabindex="0" aria-label="Game view"></canvas>
 <div id="ret"></div>
 <div id="stick" aria-label="Move"><i></i></div>
 <div id="act" role="button" aria-label="Interact"><i></i></div>
-<button id="go" aria-label="Play"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#1a0d33" d="M3 1h3v1h2v1h2v1h2v1h1v1h1v4h-1v1h-1v1h-2v1H8v1H6v1H3z"/><path fill="#ffd23e" d="M4 2h2v1h2v1h2v1h2v1h1v3h-1v1h-2v1H8v1H6v1H4z"/><path fill="#ff4f7b" d="M4 11h2v-1h2V9h2V8h3v1h-1v1h-2v1H8v1H6v1H4z"/></svg></button>
+<button id="go" aria-label="Start"></button>
 <script src="js/engine.js"></script>
 <script src="js/textures.js"></script>
 <script src="js/signs.js"></script>

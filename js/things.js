@@ -81,7 +81,8 @@ for(const i of[0,1,2]){const e=house.inter.find(e=>e.thing===H['win'+i]);e.whack
 maze.reaches.forEach(t=>maze.inter.push({get b(){return[t.x-1.3,0,t.z-1.3,t.x+1.3,3.2,t.z+1.3]},on:()=>t.on&&t.e>.4&&!t.hurt,draw:d=>maze.drawReach(t,d),whack(lit){t.go=0;t.hurt=1;burst(maze,[t.x,1.2,t.z],'slime',12);maze.next=Math.max(maze.next,lit?28:7);sfx.yelp(.7)}}));
 // fire to hold a chair leg in
 const lightIt=()=>{const L=loose[holding()];L.lit=150;sfx.fire(1)};
-house.inter.push({b:[4.85,.9,-1.3,5.4,1.25,-.5],slot:'leg',on:()=>H.stove.on===1&&!(loose[holding()]||{}).lit,draw:d=>d(H.stove.m),act:lightIt});
+// swing the leg into a fire and it catches: the hearth always, the stove when it is lit. Nothing else can be done to the hearth
+for(const[b,on,m,at]of[[[-5.3,.05,-.62,-4.9,1.2,.62],()=>state.fireT===1,'logs',[-5.05,.45,0]],[[4.85,.9,-1.3,5.4,1.25,-.5],()=>H.stove.on===1,'stove',[5.1,1.1,-.9]]])house.inter.push({b,on:()=>on()&&!(loose[holding()]||{}).lit,draw:d=>d(H[m].m),whack(){lightIt();burst(house,at,'ember',12,.6)}});
 const swing=()=>{if(state.swing)return;state.swing={t:0};sfx.swing()};
 const legM=prop(p=>{box(p,-.032,-.1,-.032,.032,.56,.032,{t:'trim',c:0xffb060,rot:1});box(p,-.042,.44,-.042,.042,.52,.042,{t:'trim',c:0xffd090});box(p,-.036,-.12,-.036,.036,-.09,.036,{t:'beam'})});
 for(const k of LEGS)looseDraw[k]=(d,p,y)=>{const M=mat(M4.tr(p[0],p[1]+.05,p[2]),M4.ry(y),M4.rz(1.5),M4.tr(0,-.2,0));d(legM,M);if(loose[k].lit>0)torch(d,mat(M,M4.tr(0,.54,0),M4.rz(-1.5)))};

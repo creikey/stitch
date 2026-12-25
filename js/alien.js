@@ -94,7 +94,7 @@ function alienTick(dt){
   else if(w.at==='spiral'&&a.at!==w.cur&&a.st!=='chase'){a.at=w.cur;const f=w.legF(w.cur,w.NL-1);a.p=[f.x+DIR[f.h][0]*2.75,f.z+DIR[f.h][1]*2.75];a.face=(f.h+2)*Math.PI/2}   // he is there long before the last corner
   if(w.at!=='spiral'&&a.at!=='out'&&a.st!=='chase'){a.at=null;return}
   const D=Math.hypot(p[0]-a.p[0],p[2]-a.p[1]),hunting=a.st==='hunt',at8=hunting?D<13&&(Math.abs(p[0]-a.p[0])<2||Math.abs(p[2]-a.p[1])<2):w.at==='spiral'&&w.j===w.NL-1&&w.legPos(w.cur,w.NL-2,p)>w.LL[w.NL-2]-1.15;
-  if(a.st==='calm'){a.go=(a.go||0)+(at8||a.at==='out'?dt:0);if(a.go>3.2)leadOff(a);return}
+  if(a.st==='calm'){a.go=(a.go||0)+(at8||a.at==='out'?dt:0);if(a.go>1.5)letGo(a);if(a.go>4.2)leadOff(a);return}
   if(a.st==='wait'||hunting){a.mad=ease1(a.mad||0,0,k);a.open=ease1(a.open||0,0,k);
     if(at8&&state.head==='held'){a.tilt=.12}else if(at8){a.st='stare';a.t=0;sfx.sting()}}
   else if(a.st==='stare'){a.tilt=Math.sin(Math.min(a.t,1.6)*1.9)*.1;if(state.head==='held'){a.st=a.at==='out'?'hunt':'wait';return}if(a.t>(a.at==='out'?.25:.7)){a.st='rage';a.t=0;a.hist=[];state.stage=Math.max(state.stage,1);sfx.scream();w.crumbs=[];a.face=undefined}}

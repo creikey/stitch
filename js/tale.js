@@ -29,6 +29,10 @@ function isleItems(d){const T=frame.T;
 function wander(a){const k=a.cell,C=k=>[k.x*MC,k.z*MC],arm=(k,d)=>{a.dir=d;const c=C(k);a.way.push([...c,0],[c[0]+DIR[d][0]*13,c[1]+DIR[d][1]*13,0])},pick=(k,not)=>{const o=k.o.filter(d=>d!==k.b&&(typeof k.k[d]==='object'||k.k[d]===undefined));return o.find(d=>d!==not)??o[0]??k.b};
   if(a.dir===undefined){arm(k,pick(k));return}
   const n=k.k[a.dir];if(typeof n!=='object')return;const back=(a.dir+2)%4,o=n.o.concat(n.b).filter(d=>d!==back&&(typeof n.k[d]==='object'||n.k[d]===undefined));a.cell=n;arm(n,o.find(d=>d!==a.dir)??o[0]??back)}
+// with the rabbit whole again he has no use for the page. It falls out of his hands, in front of you, before he goes anywhere:
+// left where he vanished, anyone who followed him lost it
+function letGo(a){const w=maze;if(w.leaf||journal.has[2])return;const out=a.at==='out',x=game.p[0]-a.p[0],z=game.p[2]-a.p[1],D=Math.hypot(x,z)||1,k=clamp(D*.5,.55,1.25);
+  w.leaf={at:out?'cell':'spiral',cell:out?(a.cell||w.cur):w.cur,j:out?0:w.NL-1,p:[a.p[0]+x/D*k,a.p[1]+z/D*k],from:[a.p[0]+x/D*.35,a.p[1]+z/D*.35],t:0};sfx.leaf()}
 function leadOff(a){ // plan the way out: back along the spiral, or off down a corridor
   const w=maze;a.st='lead';a.t=0;a.way=[];
   if(w.at==='spiral'){for(let i=w.NL-1;i>=0;i--){const f=w.legF(w.cur,i);a.way.push([f.x,f.z,i-1])}a.way.pop();a.j=w.NL-1}
@@ -42,12 +46,12 @@ function leading(a,dt){const w=maze,p=game.p,D=Math.hypot(p[0]-a.p[0],p[2]-a.p[1
     a.at='out';a.cell=w.cur;a.dir=undefined;a.j=0;wander(a)}
   if(!hid&&out&&!a.way.length)wander(a);
   if(hid){a.st='gone';a.y=0;a.face=undefined;if(!w.leaf&&!journal.has[2])w.leaf={at:out?'cell':'spiral',cell:out?(a.cell||w.cur):w.cur,j:out?0:Math.max(1,a.j),p:[...a.p]}}}
-const leafMat=()=>mat(M4.tr(maze.leaf.p[0],.05,maze.leaf.p[1]),M4.ry(.6),M4.rx(-.06),M4.sc(1.5,1.5,1.5));
+const leafMat=()=>{const l=maze.leaf,u=l.t===undefined?1:clamp(l.t/1.5,0,1),f=1-u,s=Math.sin(u*11)*f,p=l.from||l.p;return mat(M4.tr(p[0]+(l.p[0]-p[0])*E3_(u)+s*.22,.05+1.35*(1-u*u*(1.6-.6*u)),p[1]+(l.p[1]-p[1])*E3_(u)),M4.ry(.6+f*2),M4.rx(-.06+s*.9),M4.rz(Math.cos(u*9)*f*.7),M4.sc(1.5,1.5,1.5))};
 const leafHere=()=>{const l=maze.leaf;return!!l&&(l.at==='spiral'?maze.at==='spiral'&&l.cell===maze.cur&&Math.abs(l.j-maze.j+.5)<1:(maze.at==='cell'||maze.at==='spiral'&&maze.j<2)&&maze.cells().has(l.cell))};
-maze.inter.push({get b(){const p=maze.leaf?maze.leaf.p:[0,0];return[p[0]-.35,0,p[1]-.35,p[0]+.35,.4,p[1]+.35]},far:9,paper:1,on:leafHere,draw:d=>d(pageM,leafMat()),act(){maze.leaf=null;foundLeaf(2)}});
+maze.inter.push({get b(){const p=maze.leaf?maze.leaf.p:[0,0];return[p[0]-.35,0,p[1]-.35,p[0]+.35,.4,p[1]+.35]},far:9,paper:1,on:()=>leafHere()&&!(maze.leaf.t<1.5),draw:d=>d(pageM,leafMat()),act(){maze.leaf=null;foundLeaf(2)}});
 
 // ---------- each step
-function telling(dt){const s=state;leafTick(dt);bookWatch(dt);if(s.palmB&&(s.palmB.t-=dt)<0)s.palmB=null;
+function telling(dt){const s=state;if(maze.leaf&&maze.leaf.t<1.5)maze.leaf.t+=dt;leafTick(dt);bookWatch(dt);if(s.palmB&&(s.palmB.t-=dt)<0)s.palmB=null;
   if(s.palmHit&&(s.palmHit.t+=dt)>1)s.palmHit=null;
   for(const c of cocos)if(c.st==='fall'){c.v[1]-=12*dt;for(let i=0;i<3;i++)c.p[i]+=c.v[i]*dt;const y=hB(c.p[0],c.p[2])-.02;if(c.p[1]<=y){c.p[1]=y;if(c.v[1]<-2){c.v=[c.v[0]*.5,-c.v[1]*.28,c.v[2]*.5];sfx.thud(.12)}else c.st='down'}}}
 function handsMore(d){const h=holding(),b=Math.sin(game.stride*Math.PI)*.012*game.bob;
